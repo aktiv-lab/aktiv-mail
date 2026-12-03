@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AktivMail – zásady ochrany soukromí</title>
+<meta name="description" content="Jak AktivMail zachází s vašimi daty, včetně dat z Google účtu.">
+<style>
+  :root {
+    --bg: #f6f8f8; --card: #ffffff; --text: #1c2326; --muted: #5a666b;
+    --accent: #0f6e7a; --line: #dde4e6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141a1c; --card: #1d2528; --text: #e6ecee; --muted: #9aa8ad; --accent: #4fb3bf; --line: #2d3a3e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+  .meta { color: var(--muted); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 24px 20px; }
+  ul { padding-left: 1.2rem; }
+  a { color: var(--accent); }
+  code { font-size: 0.92em; overflow-wrap: anywhere; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin: 16px 0; }
+  footer { margin-top: 32px; font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← AktivMail</a></p>
+  <h1>Zásady ochrany soukromí</h1>
+  <p class="meta">Platné od 3. 12. 2026</p>
+
+  <div class="card">
+    <h2>Kdo za aplikací stojí</h2>
+    <p>AktivMail je poštovní klient pro Windows, který vyvíjí Michal Markel pro sebe a několik kolegů. Aplikace nemá žádný vlastní server a autor nemá přístup k vašim datům. Kontakt: <a href="mailto:mmichal@seznam.cz">mmichal@seznam.cz</a>.</p>
+
+    <h2>Jaká data aplikace zpracovává</h2>
+    <ul>
+      <li>Nastavení poštovních účtů: e-mailovou adresu, uživatelské jméno a adresy serverů.</li>
+      <li>Hesla a přihlašovací tokeny Googlu.</li>
+      <li>Poštu stahovanou z vašich serverů: záhlaví, obsah a přílohy zpráv a seznam složek.</li>
+      <li>Adresy, kterým píšete, a adresy, které si sami uložíte (pro našeptávání adres).</li>
+      <li>Nastavení aplikace a záznam činnosti (log) pro řešení chyb.</li>
+    </ul>
+
+    <h2>Kde jsou data uložená</h2>
+    <p>Všechno leží jen na vašem počítači ve složce, kde je AktivMail nainstalovaný. Hesla a tokeny jsou zašifrované pomocí Windows (DPAPI) a přečíst je jde jen pod vaším uživatelským účtem Windows. Aplikace neobsahuje telemetrii, analytiku ani reklamy a autorovi nic neposílá.</p>
+
+    <h2>S kým se aplikace spojuje</h2>
+    <ul>
+      <li><strong>Vaše poštovní servery</strong> (IMAP a SMTP) – stahování, správa a odesílání pošty.</li>
+      <li><strong>Google</strong> – přihlášení přes Google, obnovení přístupového tokenu a jeho zrušení při odebrání účtu.</li>
+      <li><strong>Dohledání nastavení serveru</strong> – když o to požádáte, aplikace se podle domény vaší adresy zeptá serverů <code>autoconfig.&lt;doména&gt;</code>, <code>&lt;doména&gt;/.well-known/autoconfig</code> a databáze Thunderbirdu <code>autoconfig.thunderbird.net</code>. Posílá se jen doména (např. <code>gmail.com</code>), ne celá adresa.</li>
+      <li><strong>Obrázky z internetu v HTML zprávách</strong> se načtou jen na váš pokyn nebo u odesílatelů, které jste označili jako bezpečné. Server odesílatele se tak může dozvědět, že jste zprávu otevřeli.</li>
+    </ul>
+
+    <h2>Data z Google účtu</h2>
+    <p>U Gmailu se AktivMail přihlašuje přes Google a žádá o tato oprávnění:</p>
+    <ul>
+      <li><code>https://mail.google.com/</code> – přístup k poště přes IMAP a SMTP: čtení, třídění, mazání a odesílání zpráv.</li>
+      <li><code>openid</code> a <code>email</code> – zjištění adresy Google účtu, ke kterému jste se přihlásili.</li>
+    </ul>
+    <p>Data z Google účtu AktivMail používá jen k tomu, aby vám na vašem počítači zobrazil poštu a provedl to, o co v aplikaci požádáte (přečíst, přesunout, smazat, odeslat). Nepředává je nikomu dalšímu, nepoužívá je k reklamě ani k trénování modelů umělé inteligence a nikdo je nečte.</p>
+    <p class="note">AktivMail's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.<br>
+    Použití a předávání informací získaných z Google API se řídí <a href="https://developers.google.com/terms/api-services-user-data-policy">zásadami Google API Services User Data Policy</a> včetně požadavků na omezené použití (Limited Use).</p>
+
+    <h2>Jak data smazat a přístup zrušit</h2>
+    <ul>
+      <li><strong>Odebrání účtu v AktivMailu</strong> smaže jeho uložené zprávy, složky, heslo i token a u Googlu přístup aplikace zruší.</li>
+      <li><strong>Přístup Googlu</strong> můžete AktivMailu kdykoli odebrat také na <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+      <li><strong>Smazáním složky aplikace</strong> zmizí všechna její data z počítače.</li>
+    </ul>
+
+    <h2>Změny zásad</h2>
+    <p>Když se zásady změní, nová verze bude na této stránce s novým datem platnosti.</p>
+  </div>
+
+  <footer>
+    <a href="./">AktivMail</a> · Kontakt: <a href="mailto:mmichal@seznam.cz">mmichal@seznam.cz</a>
+  </footer>
+</main>
+</body>
+</html>
